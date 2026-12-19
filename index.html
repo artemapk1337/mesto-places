@@ -20,16 +20,17 @@
         />
       </header>
       <main class="content">
+<p class="request-status" role="alert" hidden></p><button class="retry" hidden>Повторить загрузку</button>
         <section class="profile page__section">
           <div
             class="profile__image"
           ></div>
           <div class="profile__info">
             <h1 class="profile__title"></h1>
-            <button class="profile__edit-button" type="button"></button>
+            <button aria-label="Изменить профиль" class="profile__edit-button" type="button"></button>
             <p class="profile__description"></p>
           </div>
-          <button class="profile__add-button" type="button"></button>
+          <button aria-label="Добавить карточку" class="profile__add-button" type="button"></button>
         </section>
         <section class="places page__section">
           <ul class="places__list"></ul>
