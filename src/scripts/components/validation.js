@@ -33,7 +33,7 @@ const checkInputValidity = (formElement, inputElement, settings) => {
 
 const hasInvalidInput = (inputList) => {
   return Array.from(inputList).some(
-    (inputElement) => !inputElement.validity.valid
+    (inputElement) => !inputElement.validity.valid,
   );
 };
 
@@ -57,10 +57,10 @@ const toggleButtonState = (inputList, buttonElement, settings) => {
 
 const setEventListeners = (formElement, settings) => {
   const inputList = Array.from(
-    formElement.querySelectorAll(settings.inputSelector)
+    formElement.querySelectorAll(settings.inputSelector),
   );
   const buttonElement = formElement.querySelector(
-    settings.submitButtonSelector
+    settings.submitButtonSelector,
   );
 
   formElement.addEventListener("input", (evt) => {
@@ -72,15 +72,16 @@ const setEventListeners = (formElement, settings) => {
 
     checkInputValidity(formElement, inputElement, settings);
     toggleButtonState(inputList, buttonElement, settings);
+    if (formElement.dataset.busy) buttonElement.disabled = true;
   });
 };
 
 const clearValidation = (formElement, settings) => {
   const inputList = Array.from(
-    formElement.querySelectorAll(settings.inputSelector)
+    formElement.querySelectorAll(settings.inputSelector),
   );
   const buttonElement = formElement.querySelector(
-    settings.submitButtonSelector
+    settings.submitButtonSelector,
   );
 
   inputList.forEach((inputElement) => {

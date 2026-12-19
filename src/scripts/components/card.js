@@ -1,7 +1,3 @@
-export const likeCard = (likeButton) => {
-  likeButton.classList.toggle("card__like-button_is-active");
-};
-
 export const deleteCard = (cardElement) => {
   cardElement.remove();
 };
@@ -11,14 +7,6 @@ export const setLikeState = (cardElement, isLiked, likeCount) => {
   const countElement = cardElement.querySelector(".card__like-count");
 
   likeButton.classList.toggle("card__like-button_is-active", isLiked);
-
-  if (countElement) {
-    countElement.textContent = likeCount;
-  }
-};
-
-export const updateLikeCount = (cardElement, likeCount) => {
-  const countElement = cardElement.querySelector(".card__like-count");
 
   if (countElement) {
     countElement.textContent = likeCount;
@@ -41,15 +29,15 @@ export const createCardElement = (
     onInfoClick,
     isOwner = false,
     isLiked = false,
-  }
+  },
 ) => {
   const cardElement = getTemplate();
   const likeButton = cardElement.querySelector(".card__like-button");
   const deleteButton = cardElement.querySelector(
-    ".card__control-button_type_delete"
+    ".card__control-button_type_delete",
   );
   const infoButton = cardElement.querySelector(
-    ".card__control-button_type_info"
+    ".card__control-button_type_info",
   );
   const cardImage = cardElement.querySelector(".card__image");
   const likeCount = cardElement.querySelector(".card__like-count");
@@ -73,11 +61,14 @@ export const createCardElement = (
 
   if (onLikeIcon) {
     likeButton.addEventListener("click", () =>
-      onLikeIcon(cardElement, isLiked)
+      onLikeIcon(
+        cardElement,
+        likeButton.classList.contains("card__like-button_is-active"),
+      ),
     );
   }
 
-  if (onDeleteCard) {
+  if (isOwner && onDeleteCard && deleteButton) {
     deleteButton.addEventListener("click", () => onDeleteCard(cardElement));
   }
 
@@ -87,7 +78,7 @@ export const createCardElement = (
 
   if (onPreviewPicture) {
     cardImage.addEventListener("click", () =>
-      onPreviewPicture({ name: data.name, link: data.link })
+      onPreviewPicture({ name: data.name, link: data.link }),
     );
   }
 

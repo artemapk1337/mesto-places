@@ -6,6 +6,9 @@ const handleEscUp = (evt) => {
 };
 
 export const openModalWindow = (modalWindow) => {
+  modalWindow.dataset.session = String(
+    Number(modalWindow.dataset.session || 0) + 1,
+  );
   modalWindow.classList.add("popup_is-opened");
   document.addEventListener("keyup", handleEscUp);
 };
@@ -16,7 +19,7 @@ export const closeModalWindow = (modalWindow) => {
 };
 
 export const setCloseModalWindowEventListeners = (modalWindow) => {
-  const closeButtonElement = modalWindow.querySelector(".popup__close")
+  const closeButtonElement = modalWindow.querySelector(".popup__close");
   closeButtonElement.addEventListener("click", () => {
     closeModalWindow(modalWindow);
   });
@@ -26,4 +29,4 @@ export const setCloseModalWindowEventListeners = (modalWindow) => {
       closeModalWindow(modalWindow);
     }
   });
-}
+};

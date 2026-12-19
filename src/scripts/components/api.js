@@ -1,7 +1,7 @@
 const config = {
   baseUrl: "https://mesto.ffapi.ru/v1/apf-cohort-203",
   headers: {
-    authorization: "0cd3d9ee-5274-49ea-bc95-2a2fa4d9eba8",
+    authorization: import.meta.env.VITE_MESTO_TOKEN,
     "Content-Type": "application/json",
   },
 };
@@ -11,21 +11,18 @@ const getResponseData = (res) => {
   if (!res.ok) {
     return Promise.reject(new Error(`Ошибка: ${res.status}`));
   }
-  return res.json();
+  return res.status === 204 ? null : res.json();
 };
 
-/* Некоторые сети не видят ffapi — тогда работаем через старый домен. */
-const fallbackBaseUrl = "https://mesto.nomoreparties.co/v1/apf-cohort-203";
-
-const request = (path, options = {}, baseUrl = config.baseUrl) =>
-  fetch(`${baseUrl}${path}`, options)
-    .then(getResponseData)
-    .catch((err) => {
-      if (baseUrl === config.baseUrl && !(err instanceof Error && err.message.startsWith("Ошибка:"))) {
-        return fetch(`${fallbackBaseUrl}${path}`, options).then(getResponseData);
-      }
-      return Promise.reject(err);
-    });
+async function request(path, options = {}) {
+  if (!config.headers.authorization)
+    throw new Error("Укажите VITE_MESTO_TOKEN");
+  const response = await fetch(config.baseUrl + path, {
+    ...options,
+    signal: AbortSignal.timeout(15000),
+  });
+  return getResponseData(response);
+}
 
 export const getUserInfo = () => {
   return request("/users/me", {
